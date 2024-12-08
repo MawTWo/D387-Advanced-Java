@@ -15,6 +15,7 @@ import {map} from "rxjs/operators";
 })
 export class AppComponent implements OnInit{
   welcomeMessages: string[] = [];
+  presentationTime: string = '';
 
   constructor(private httpClient:HttpClient){}
 
@@ -34,6 +35,11 @@ export class AppComponent implements OnInit{
       this.httpClient.get<string[]>('http://localhost:8080/welcome')
         .subscribe((messages) => {
           this.welcomeMessages = messages;
+        });
+
+      this.httpClient.get<string>('http://localhost:8080/presentation')
+        .subscribe((time) => {
+          this.presentationTime = time;
         });
 
       this.roomsearch= new FormGroup({
