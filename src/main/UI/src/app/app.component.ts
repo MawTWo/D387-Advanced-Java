@@ -14,6 +14,7 @@ import {map} from "rxjs/operators";
   styleUrls: ['./app.component.css']
 })
 export class AppComponent implements OnInit{
+  welcomeMessages: string[] = [];
 
   constructor(private httpClient:HttpClient){}
 
@@ -29,6 +30,12 @@ export class AppComponent implements OnInit{
   currentCheckOutVal!:string;
 
     ngOnInit(){
+
+      this.httpClient.get<string[]>('http://localhost:8080/welcome')
+        .subscribe((messages) => {
+          this.welcomeMessages = messages;
+        });
+
       this.roomsearch= new FormGroup({
         checkin: new FormControl(' '),
         checkout: new FormControl(' ')
